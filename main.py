@@ -9,6 +9,9 @@ from quantlib.portfolio import equal_weights, custom_weights, portfolio_returns
 
 TICKERS = ["RELIANCE.NS", "TCS.NS", "INFY.NS", "HDFCBANK.NS", "ICICIBANK.NS"]
 
+# Approximate yearly risk-free rate (Indian T-bills), 0.055 = 5.5%
+RISK_FREE_RATE = 0.055
+
 prices = get_prices(TICKERS, start="2025-01-01", end="2026-12-01")
 returns = get_returns(prices)
 
@@ -21,7 +24,8 @@ portfolios = pd.DataFrame({
 summary = pd.DataFrame({
     "total_return": total_return(portfolios),
     "annual_vol": annual_volatility(portfolios),
-    "sharpe": sharpe_ratio(portfolios),
+        # Sharpe ratio measured above the risk-free rate
+    "sharpe": sharpe_ratio(portfolios, RISK_FREE_RATE),
     "max_drawdown": max_drawdown(portfolios),
 })
 

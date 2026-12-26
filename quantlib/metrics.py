@@ -16,12 +16,15 @@ def annual_volatility(returns):
     return returns.std() * TRADING_DAYS ** 0.5
 
 
-# Annualized Sharpe ratio (return per unit of risk), risk-free rate ignored.
-# Input:   returns (daily returns)
+# Annualized Sharpe ratio (excess return per unit of risk).
+# Inputs:  returns (daily returns), risk_free_rate (yearly, 0.055 = 5.5%)
 # Output:  a number, or one number per column
-def sharpe_ratio(returns):
-    # Daily mean / daily std, then scaled to a year by sqrt(252).
-    return (returns.mean() / returns.std()) * TRADING_DAYS ** 0.5
+def sharpe_ratio(returns, risk_free_rate=0.0):
+    # Rough daily rate: yearly rate spread over the trading days
+    daily_rf = risk_free_rate / TRADING_DAYS
+    # Return earned above the risk-free rate, day by day
+    excess = returns - daily_rf
+    return (excess.mean() / excess.std()) * TRADING_DAYS ** 0.5
 
 
 # Return over the whole period, with compounding.
@@ -38,8 +41,8 @@ def total_return(returns):
 def drawdown_series(returns):
     # Value of 1 rupee over time.
     cumulative = (1 + returns).cumprod()
-    # cummax() = highest value reached up to each date.
-    running_peak = cumulative.cummax()
+    # Highest value so far, never below the starting 1 rupee
+    running_peak = cumulative.cummax().clip(lower=1)
     return cumulative / running_peak - 1
 
 
