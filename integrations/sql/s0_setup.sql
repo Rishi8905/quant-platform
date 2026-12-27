@@ -4,7 +4,7 @@
 CREATE DATABASE IF NOT EXISTS quant_platform;
 
 -- Login for Python, usable only from this laptop.
--- Keep CHANGE_ME here: never save a real password in a public repo.
+-- Keep CHANGE_ME here and change it in the real setup.
 CREATE USER IF NOT EXISTS 'quant_user'@'localhost' IDENTIFIED BY 'CHANGE_ME';
 
 -- Full rights, but only on this project's database.
