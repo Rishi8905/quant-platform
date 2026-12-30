@@ -16,10 +16,15 @@ def equal_weights(returns):
 # Inputs:  returns (table of stock returns), weigh_dict ({ticker: weight})
 # Output:  series of weights in the same order as the columns, adding up to 1
 def custom_weights(returns, weigh_dict):
+    # Tickers you typed that are not columns in the returns table
+    unknown = set(weigh_dict) - set(returns.columns)
+    # An empty set counts as False, so this runs only if something is unknown
+    if unknown:
+        # raise stops the function and reports what went wrong
+        raise ValueError(f"Unknown tickers: {sorted(unknown)}")
     # reindex() lines the weights up with the columns; stocks you did not
     # mention become NaN, and fillna(0) gives them zero weight.
-    # Note: a misspelled ticker is silently dropped here.
-    weights =  pd.Series(weigh_dict).reindex(returns.columns).fillna(0)
+    weights = pd.Series(weigh_dict).reindex(returns.columns).fillna(0)
     # Rescale so the weights add to 1 (e.g. 1 and 1 become 0.5 and 0.5).
     return weights / weights.sum()
 
