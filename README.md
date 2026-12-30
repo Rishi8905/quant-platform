@@ -28,6 +28,7 @@ python -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt
 python main.py
+Run the tests with `python -m pytest -v`.
 ```
 
 ## Example results
@@ -36,11 +37,15 @@ Stocks: RELIANCE, TCS, INFY, HDFCBANK, ICICIBANK. Period: 2025-01-01 to 2026-11-
 
 | Portfolio | Total return | Annual vol | Sharpe | Max drawdown |
 |---|---|---|---|---|
-| All 5 equal | -3.74% | 16.05% | -0.05 | -25.89% |
-| ICICI + TCS | -2.47% | 17.72% | 0.01 | -25.72% |
-| TCS + INFY | -31.43% | 26.17% | -0.64 | -48.66% |
+| All 5 equal | -3.74% | 16.05% | -0.39 | -25.89% |
+| ICICI + TCS | -2.47% | 17.72% | -0.30 | -25.72% |
+| TCS + INFY | -31.43% | 26.17% | -0.85 | -48.66% |
 
 ![Drawdown](charts/drawdown.png)
+
+## Risk-free rate
+
+The Sharpe ratio uses a risk-free rate of **5.5% a year** (5.5% / 252 per day). This is a round approximation of Indian T-bill yields for the period, not a calculated average. For reference, the 91-day T-bill auction yield was 6.11% on 23 December 2026 ([Business Standard](https://www.business-standard.com/finance/news/rbi-rejects-bids-for-two-t-bills-as-liquidity-crunch-pushes-yields-higher-126122301119_1.html)).
 
 ## Key findings
 
@@ -52,7 +57,7 @@ Stocks: RELIANCE, TCS, INFY, HDFCBANK, ICICIBANK. Period: 2025-01-01 to 2026-11-
 
 - Results use a single 23-month window, so rankings may change over other periods.
 - Portfolios are assumed to be rebalanced to target weights every day, with no transaction costs.
-- The Sharpe ratio ignores the risk-free rate.
+- The risk-free rate is held constant at an approximate 5.5%, although actual yields changed during the period.
 - Past performance is not predictive. This is a learning project, not investment advice.
 
 ## Next steps
